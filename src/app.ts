@@ -1,7 +1,7 @@
 import "reflect-metadata";
 import axios from "axios";
-import {Client, DIService, tsyringeDependencyRegistryEngine} from "discordx";
-import {TextChannel, Snowflake, GatewayIntentBits} from "discord.js";
+import { Client, DIService, tsyringeDependencyRegistryEngine } from "discordx";
+import { TextChannel, Snowflake } from "discord.js";
 import { config as env } from "dotenv";
 import DirectoryUtils from "./utils/DirectoryUtils";
 import getConfigValue from "./utils/getConfigValue";
@@ -27,13 +27,7 @@ class App {
 		this.client = new Client({
 			botId: getConfigValue<string>("BOT_ID"),
 			botGuilds: [getConfigValue<string>("GUILD_ID")],
-			intents: [
-				GatewayIntentBits.Guilds,
-				GatewayIntentBits.GuildMembers,
-				GatewayIntentBits.GuildMessages,
-				GatewayIntentBits.GuildMessageReactions,
-				GatewayIntentBits.MessageContent
-			],
+			intents: [],
 			silent: false
 		});
 
